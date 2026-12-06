@@ -1,0 +1,142 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidProject(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() <= 128 &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 100 &&
+             data.clientName is string &&
+             data.clientName.size() >= 1 &&
+             data.clientName.size() <= 80 &&
+             data.planTier in ['BASICO', 'ESTANDAR', 'AVANZADO'] &&
+             data.billingCycle in ['MENSUAL', 'TRIMESTRAL', 'ANUAL'] &&
+             data.status in ['PENDIENTE', 'EN_PROGRESO', 'COMPLETADO'] &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidClient(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() <= 128 &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 80 &&
+             data.contactPhone is string &&
+             data.contactPhone.size() >= 1 &&
+             data.contactPhone.size() <= 30 &&
+             data.planTier in ['BASICO', 'ESTANDAR', 'AVANZADO'] &&
+             data.billingCycle in ['MENSUAL', 'TRIMESTRAL', 'ANUAL'] &&
+             data.membershipStatus in ['ACTIVA', 'PENDIENTE', 'PAUSADA'] &&
+             data.gatewayName is string &&
+             data.gatewayName.size() >= 1 &&
+             data.gatewayName.size() <= 40 &&
+             (data.amountUsd is int || data.amountUsd is float) &&
+             data.amountUsd >= 0 &&
+             data.amountUsd <= 100000 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidGateway(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() <= 128 &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 40 &&
+             data.providerType in ['CARD', 'WALLET', 'MOBILE_PAY'] &&
+             data.enabled is bool &&
+             data.accountLabel is string &&
+             data.accountLabel.size() <= 120 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isOwner(userId) && isValidId(projectId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       incoming().keys().hasAll(['userId', 'title', 'clientName', 'planTier', 'billingCycle', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'title', 'clientName', 'planTier', 'billingCycle', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+                       isValidProject(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       isValidProject(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['title', 'clientName', 'planTier', 'billingCycle', 'status', 'notes', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(projectId);
+    }
+
+    match /users/{userId}/clients/{clientId} {
+      allow get: if isOwner(userId) && isValidId(clientId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(clientId) &&
+                       incoming().keys().hasAll(['userId', 'name', 'contactPhone', 'planTier', 'billingCycle', 'membershipStatus', 'gatewayName', 'amountUsd', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'contactPhone', 'planTier', 'billingCycle', 'membershipStatus', 'gatewayName', 'amountUsd', 'createdAt', 'updatedAt']) &&
+                       isValidClient(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(clientId) &&
+                       isValidClient(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'contactPhone', 'planTier', 'billingCycle', 'membershipStatus', 'gatewayName', 'amountUsd', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(clientId);
+    }
+
+    match /users/{userId}/gateways/{gatewayId} {
+      allow get: if isOwner(userId) && isValidId(gatewayId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(gatewayId) &&
+                       incoming().keys().hasAll(['userId', 'name', 'providerType', 'enabled', 'accountLabel', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'providerType', 'enabled', 'accountLabel', 'createdAt', 'updatedAt']) &&
+                       isValidGateway(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(gatewayId) &&
+                       isValidGateway(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'providerType', 'enabled', 'accountLabel', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(gatewayId);
+    }
+  }
+}

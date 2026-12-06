@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "ProjectRecord": {
+      "title": "ProjectRecord",
+      "description": "A web or dynamic software project managed by the developer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title (1-100 chars)."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Client name (1-80 chars)."
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["BASICO", "ESTANDAR", "AVANZADO"],
+          "description": "Selected subscription tier."
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["MENSUAL", "TRIMESTRAL", "ANUAL"],
+          "description": "Subscription billing cycle."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDIENTE", "EN_PROGRESO", "COMPLETADO"],
+          "description": "Current delivery status."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional project notes (<= 500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "clientName",
+        "planTier",
+        "billingCycle",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClientRecord": {
+      "title": "ClientRecord",
+      "description": "A subscribed client and membership payment record managed by the developer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Client full name or brand (1-80 chars)."
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "Client WhatsApp or phone number (1-30 chars)."
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["BASICO", "ESTANDAR", "AVANZADO"],
+          "description": "Client subscription plan tier."
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["MENSUAL", "TRIMESTRAL", "ANUAL"],
+          "description": "Subscription billing cycle."
+        },
+        "membershipStatus": {
+          "type": "string",
+          "enum": ["ACTIVA", "PENDIENTE", "PAUSADA"],
+          "description": "Current membership status."
+        },
+        "gatewayName": {
+          "type": "string",
+          "description": "Payment gateway used for the membership (1-40 chars)."
+        },
+        "amountUsd": {
+          "type": "number",
+          "description": "Subscription amount in USD."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "contactPhone",
+        "planTier",
+        "billingCycle",
+        "membershipStatus",
+        "gatewayName",
+        "amountUsd",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GatewayConfig": {
+      "title": "GatewayConfig",
+      "description": "Payment gateway configuration for managing client memberships.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Gateway display name (1-40 chars)."
+        },
+        "providerType": {
+          "type": "string",
+          "enum": ["CARD", "WALLET", "MOBILE_PAY"],
+          "description": "Gateway payment channel category."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether this gateway is active for memberships."
+        },
+        "accountLabel": {
+          "type": "string",
+          "description": "Merchant or reference label (0-120 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "providerType",
+        "enabled",
+        "accountLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectRecord" },
+      "description": "Developer-owned client projects."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientRecord" },
+      "description": "Developer-owned client memberships."
+    },
+    "/users/{userId}/gateways/{gatewayId}": {
+      "schema": { "$ref": "#/entities/GatewayConfig" },
+      "description": "Developer-owned secure payment gateway configurations."
+    }
+  }
+}

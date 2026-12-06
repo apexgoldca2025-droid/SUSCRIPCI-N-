@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">DevStudio</string>
+    <string name="brand_subtitle">Desarrollo Web y Software Dinámico</string>
+    <string name="hero_title">Planes de Suscripción</string>
+    <string name="hero_subtitle">Soluciones listas para lanzar, editar o escalar a tu medida con soporte directo.</string>
+    <string name="billing_monthly">Mensual</string>
+    <string name="billing_quarterly">Trimestral</string>
+    <string name="billing_annual">Anual</string>
+    <string name="payment_trust_label">Pasarelas seguras · Stripe · PayPal · MercadoPago · Pago Móvil</string>
+    <string name="badge_most_popular">Más pedido</string>
+    <string name="plan_basic_cta">Elegir Plan Básico</string>
+    <string name="plan_standard_cta">Elegir Plan Estándar</string>
+    <string name="plan_advanced_cta">Elegir Plan Avanzado</string>
+    <string name="project_prompt_placeholder">Describe tu proyecto en mente, qué quieres crear o qué necesitas...</string>
+    <string name="send_whatsapp_cd">Enviar descripción del proyecto por WhatsApp</string>
+    <string name="open_control_panel_cd">Abrir panel de control del desarrollador</string>
+    <string name="back_cd">Volver</string>
+    <string name="whatsapp_not_found">No se encontró una aplicación para abrir WhatsApp.</string>
+    <string name="empty_project_prompt">Cuéntanos brevemente tu idea antes de enviar.</string>
+    <string name="panel_title">Panel de Control</string>
+    <string name="panel_subtitle">Gestiona tus proyectos, clientes y pasarelas de pago</string>
+    <string name="auth_title">Acceso al Panel de Control</string>
+    <string name="auth_subtitle">Inicia sesión con tu cuenta de Google para gestionar proyectos, clientes y membresías en tiempo real.</string>
+    <string name="auth_google_button">Continuar con Google</string>
+    <string name="sign_out_cd">Cerrar sesión</string>
+    <string name="tab_projects">Proyectos</string>
+    <string name="tab_clients">Clientes</string>
+    <string name="tab_gateways">Pasarelas</string>
+    <string name="add_project_cd">Agregar proyecto</string>
+    <string name="add_client_cd">Agregar cliente</string>
+    <string name="add_gateway_cd">Agregar pasarela</string>
+    <string name="developer_footer">Desarrollador Alfredo Belandria</string>
+    <string name="bcv_bs_reference">Ref. Bs. %s</string>
+    <string name="bcv_bs_loading">Ref. Bs. …</string>
+    <string name="bcv_bs_unavailable">Ref. Bs. —</string>
+</resources>

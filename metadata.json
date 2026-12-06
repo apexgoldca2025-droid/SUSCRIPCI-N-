@@ -1,0 +1,6 @@
+{
+  "name": "DevStudio",
+  "description": "Menú minimalista de suscripciones para desarrollo web y programas dinámicos con envío directo a WhatsApp y panel de gestión de proyectos y clientes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
