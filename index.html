@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <title>Planes de Suscripción</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #050507;
+      --bg-mid: #16181d;
+      --bg-bottom: #383c44;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-track: rgba(255, 255, 255, 0.08);
+      --glass-selected: rgba(255, 255, 255, 0.15);
+      --glass-input: rgba(255, 255, 255, 0.10);
+      --blue-border: #3b82f6;
+      --blue-btn: #2563eb;
+      --green-border: #10b981;
+      --green-btn: #059669;
+      --green-soft: #d1fae5;
+      --green-ink: #064e3b;
+      --gold-border: #fbbf24;
+      --gold-btn: #eab308;
+      --gold-soft: #fef3c7;
+      --gold-ink: #92400e;
+      --slate-ink: #0f172a;
+      --footer-yellow: #facc15;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg-top);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%) fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      background: rgba(5, 5, 7, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .sticky-header h1 {
+      margin: 0 auto;
+      max-width: 640px;
+      text-align: center;
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.35rem, 5.2vw, 1.6rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .page-content {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .cycle-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background: var(--glass-track);
+      border: 1px solid var(--glass-border);
+    }
+
+    .cycle-btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cycle-btn.active {
+      background: var(--glass-selected);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .discount-pill {
+      background: var(--green-soft);
+      color: var(--green-ink);
+      font-size: 0.6rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+      padding-top: 2px;
+    }
+
+    .trust-strip svg {
+      flex-shrink: 0;
+      color: var(--green-border);
+    }
+
+    .plans-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .plan-card {
+      background: transparent;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1.5px solid var(--card-accent);
+    }
+
+    .plan-card.plan-basico {
+      --card-accent: var(--blue-border);
+      --card-btn-bg: var(--blue-btn);
+      --card-btn-ink: #ffffff;
+    }
+
+    .plan-card.plan-estandar {
+      --card-accent: var(--green-border);
+      --card-btn-bg: var(--green-btn);
+      --card-btn-ink: #ffffff;
+    }
+
+    .plan-card.plan-avanzado {
+      --card-accent: var(--gold-border);
+      --card-btn-bg: var(--gold-btn);
+      --card-btn-ink: var(--slate-ink);
+    }
+
+    .plan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-title {
+      margin: 0;
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .plan-badge {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green-ink);
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold-ink);
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-usd {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .price-suffix {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .price-bcv {
+      font-size: 0.7rem;
+      line-height: 1.25;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .plan-tagline {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .plan-divider {
+      height: 1px;
+      width: 100%;
+      background: var(--card-accent);
+      opacity: 0.35;
+      border: 0;
+      margin: 0;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .plan-features svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--card-accent);
+    }
+
+    .plan-cta {
+      margin-top: 2px;
+      min-height: 48px;
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      background: var(--card-btn-bg);
+      color: var(--card-btn-ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 13px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .plan-cta:active {
+      transform: scale(0.99);
+    }
+
+    .bottom-dock {
+      position: sticky;
+      bottom: 0;
+      z-index: 15;
+      width: 100%;
+      border-top: 1px solid var(--glass-border);
+      background: rgba(22, 24, 29, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-bottom: env(safe-area-inset-bottom, 4px);
+    }
+
+    .brief-form {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 8px 14px 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brief-input {
+      flex: 1 1 auto;
+      min-height: 48px;
+      max-height: 96px;
+      resize: none;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      padding: 12px 14px;
+      outline: none;
+    }
+
+    .brief-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    .brief-input:focus {
+      border-color: var(--green-border);
+    }
+
+    .send-btn {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--green-btn);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .dev-footer {
+      text-align: center;
+      font-size: 10px;
+      line-height: 12px;
+      letter-spacing: 0.3px;
+      color: var(--footer-yellow);
+      padding: 2px 12px 4px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+    }
+
+    @media (min-width: 400px) {
+      .page-content {
+        padding: 16px 22px 22px;
+        gap: 18px;
+      }
+
+      .plans-list {
+        gap: 18px;
+      }
+
+      .plan-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <h1>Planes de Suscripción</h1>
+  </header>
+
+  <main class="page-content">
+    <p class="hero-subtitle">
+      Soluciones listas para lanzar, editar o escalar a tu medida con soporte directo.
+    </p>
+
+    <div class="cycle-selector" role="tablist" aria-label="Modalidad de pago">
+      <button type="button" class="cycle-btn" data-cycle="MENSUAL" role="tab" aria-selected="false">
+        <span>Mensual</span>
+      </button>
+      <button type="button" class="cycle-btn active" data-cycle="TRIMESTRAL" role="tab" aria-selected="true">
+        <span>Trimestral</span>
+      </button>
+      <button type="button" class="cycle-btn" data-cycle="ANUAL" role="tab" aria-selected="false">
+        <span>Anual</span>
+        <span class="discount-pill">-20%</span>
+      </button>
+    </div>
+
+    <div class="trust-strip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>Pasarelas seguras · Stripe · PayPal · MercadoPago · Pago Móvil</span>
+    </div>
+
+    <section class="plans-list" id="plans-list" aria-label="Planes disponibles"></section>
+  </main>
+
+  <footer class="bottom-dock">
+    <form class="brief-form" id="brief-form">
+      <textarea
+        id="project-input"
+        class="brief-input"
+        rows="1"
+        placeholder="Describe tu proyecto en mente, qué quieres crear o qué necesitas..."
+        aria-label="Descripción de tu proyecto"
+      ></textarea>
+      <button type="submit" class="send-btn" aria-label="Enviar descripción del proyecto por WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </form>
+    <div class="dev-footer">Desarrollador Alfredo Belandria</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "584126012186";
+      const CYCLES = {
+        MENSUAL: { label: "Mensual", suffix: "/ mes" },
+        TRIMESTRAL: { label: "Trimestral", suffix: "/ trimestre" },
+        ANUAL: { label: "Anual", suffix: "/ año" }
+      };
+
+      const PLANS = [
+        {
+          id: "basico",
+          tierClass: "plan-basico",
+          title: "Plan Básico",
+          badge: null,
+          badgeClass: "",
+          prices: { MENSUAL: 7.99, TRIMESTRAL: 19.99, ANUAL: 69.99 },
+          tagline: "Sistema básico, todo configurado y listo para montar tu proyecto.",
+          highlights: [
+            "Sistema base configurado y listo para publicar",
+            "Diseño web o programa responsivo y rápido",
+            "Certificado SSL y pasarela de pago inicial"
+          ],
+          cta: "Elegir Plan Básico"
+        },
+        {
+          id: "estandar",
+          tierClass: "plan-estandar",
+          title: "Plan Estándar",
+          badge: "Más pedido",
+          badgeClass: "badge-green",
+          prices: { MENSUAL: 19.99, TRIMESTRAL: 49.99, ANUAL: 169.99 },
+          tagline: "Edita tú mismo mediante un panel administrador algunas secciones de tu web o programa.",
+          highlights: [
+            "Panel administrador para editar contenido clave",
+            "Gestión de membresías y pasarelas seguras",
+            "Actualizaciones continuas y soporte prioritario"
+          ],
+          cta: "Elegir Plan Estándar"
+        },
+        {
+          id: "avanzado",
+          tierClass: "plan-avanzado",
+          title: "Plan Avanzado",
+          badge: "A medida",
+          badgeClass: "badge-gold",
+          prices: { MENSUAL: 39.99, TRIMESTRAL: 99.99, ANUAL: 329.99 },
+          tagline: "Pide o modifica completamente todo y agrega lo que desees, todo editable a tu gusto.",
+          highlights: [
+            "Control total: todo editable y personalizable",
+            "Módulos dinámicos, automatizaciones y APIs",
+            "Panel avanzado de clientes, proyectos y pagos"
+          ],
+          cta: "Elegir Plan Avanzado"
+        }
+      ];
+
+      let selectedCycle = "TRIMESTRAL";
+      let bcvRate = null;
+      let bcvStatus = "loading";
+
+      const vesFormatter = new Intl.NumberFormat("es-VE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      const plansContainer = document.getElementById("plans-list");
+      const cycleButtons = document.querySelectorAll(".cycle-btn");
+      const briefForm = document.getElementById("brief-form");
+      const projectInput = document.getElementById("project-input");
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("visible");
+        }, 2600);
+      }
+
+      function formatUsd(amount) {
+        return "$" + amount.toFixed(2);
+      }
+
+      function formatBsReference(usdAmount) {
+        if (bcvStatus === "available" && typeof bcvRate === "number" && bcvRate > 0) {
+          return "Ref. Bs. " + vesFormatter.format(usdAmount * bcvRate);
+        }
+        if (bcvStatus === "loading") {
+          return "Ref. Bs. …";
+        }
+        return "Ref. Bs. —";
+      }
+
+      function buildPlanWhatsAppUrl(plan) {
+        const cycle = CYCLES[selectedCycle];
+        const price = formatUsd(plan.prices[selectedCycle]);
+        const badgePart = plan.badge ? " (" + plan.badge + ")" : "";
+        const message = [
+          "Hola, quiero contratar un servicio de desarrollo en DevStudio.",
+          "",
+          "• Plan seleccionado: " + plan.title + badgePart,
+          "• Modalidad de pago: " + cycle.label + " (" + price + " " + cycle.suffix + ")",
+          "• Incluye: " + plan.tagline,
+          "",
+          "¿Cómo coordinamos la pasarela de pago segura y el inicio de mi proyecto?"
+        ].join("\n");
+        return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      }
+
+      function renderPlans() {
+        const cycle = CYCLES[selectedCycle];
+        plansContainer.innerHTML = PLANS.map(function (plan) {
+          const usd = plan.prices[selectedCycle];
+          const badgeHtml = plan.badge
+            ? '<span class="plan-badge ' + plan.badgeClass + '">' + plan.badge + "</span>"
+            : "";
+          const featuresHtml = plan.highlights.map(function (item) {
+            return (
+              "<li>" +
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+              '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>' +
+              "</svg>" +
+              "<span>" + item + "</span>" +
+              "</li>"
+            );
+          }).join("");
+
+          return (
+            '<article class="plan-card ' + plan.tierClass + '">' +
+              '<div class="plan-header">' +
+                '<h2 class="plan-title">' + plan.title + "</h2>" +
+                badgeHtml +
+              "</div>" +
+              '<div class="price-block">' +
+                '<div class="price-row">' +
+                  '<span class="price-usd">' + formatUsd(usd) + "</span>" +
+                  '<span class="price-suffix">' + cycle.suffix + "</span>" +
+                "</div>" +
+                '<span class="price-bcv">' + formatBsReference(usd) + "</span>" +
+              "</div>" +
+              '<p class="plan-tagline">' + plan.tagline + "</p>" +
+              '<hr class="plan-divider" />' +
+              '<ul class="plan-features">' + featuresHtml + "</ul>" +
+              '<a class="plan-cta" href="' + buildPlanWhatsAppUrl(plan) + '" rel="noopener noreferrer">' +
+                "<span>" + plan.cta + "</span>" +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<path d="M5 12h14"></path>' +
+                  '<path d="m12 5 7 7-7 7"></path>' +
+                "</svg>" +
+              "</a>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      cycleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectedCycle = btn.getAttribute("data-cycle");
+          cycleButtons.forEach(function (other) {
+            const isActive = other === btn;
+            other.classList.toggle("active", isActive);
+            other.setAttribute("aria-selected", isActive ? "true" : "false");
+          });
+          renderPlans();
+        });
+      });
+
+      briefForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const description = projectInput.value.trim();
+        if (!description) {
+          showToast("Cuéntanos brevemente tu idea antes de enviar.");
+          projectInput.focus();
+          return;
+        }
+        const cycle = CYCLES[selectedCycle];
+        const message = [
+          "Hola, tengo un proyecto en mente y quiero colaborar contigo a través de DevStudio.",
+          "",
+          "• Modalidad de interés: " + cycle.label,
+          "• Descripción del proyecto:",
+          description,
+          "",
+          "Quedo atento a tu propuesta y opciones de pago seguro para comenzar de inmediato."
+        ].join("\n");
+        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+        window.location.assign(url);
+      });
+
+      async function fetchBcvRate() {
+        try {
+          const response = await fetch("https://ve.dolarapi.com/v1/dolares/oficial");
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const data = await response.json();
+          const candidate = data.promedio || data.venta || data.compra;
+          if (typeof candidate === "number" && candidate > 0) {
+            bcvRate = candidate;
+            bcvStatus = "available";
+          } else {
+            bcvStatus = "unavailable";
+          }
+        } catch (_) {
+          bcvStatus = "unavailable";
+        }
+        renderPlans();
+      }
+
+      renderPlans();
+      fetchBcvRate();
+    })();
+  </script>
+</body>
+</html>
